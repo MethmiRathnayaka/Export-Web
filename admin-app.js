@@ -10,7 +10,10 @@
   loginForm.appendChild(errorBox);
 
   let db;
-  let isRecoveryFlow = false;
+  // Supabase sends recovery links with type=recovery in the URL fragment.
+  // Set this before getSession() so a restored recovery session cannot race
+  // the auth event and open the product dashboard first.
+  let isRecoveryFlow = new URLSearchParams(location.hash.slice(1)).get('type') === 'recovery';
   let categories = [];
   let products = [];
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -23,6 +26,15 @@
     dashboard.hidden = true;
     loginView.hidden = false;
     say(message);
+  }
+
+  function showPasswordRecovery() {
+    isRecoveryFlow = true;
+    dashboard.hidden = true;
+    loginView.hidden = false;
+    loginForm.hidden = true;
+    resetForm.hidden = false;
+    say('Choose a new password for your admin account.');
   }
 
   async function loadData() {
@@ -96,7 +108,8 @@
 
   try {
     db=window.createIngreenSupabaseClient();
-    db.auth.onAuthStateChange((event,newSession)=>{if(event==='PASSWORD_RECOVERY'){isRecoveryFlow=true;dashboard.hidden=true;loginView.hidden=false;loginForm.hidden=true;resetForm.hidden=false;say('Choose a new password for your admin account.');}else if(!newSession){loginForm.hidden=false;resetForm.hidden=true;showSignedOut();}});
+    if (isRecoveryFlow) showPasswordRecovery();
+    db.auth.onAuthStateChange((event,newSession)=>{if(event==='PASSWORD_RECOVERY'){showPasswordRecovery();}else if(!newSession){loginForm.hidden=false;resetForm.hidden=true;showSignedOut();}});
     const {data:{session}}=await db.auth.getSession();
     if(!isRecoveryFlow) await verifyAndShow(session);
   } catch(err){showSignedOut(err.message);}
