@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreen Exporters — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B6D24',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C8FFBF',
+        'on-primary-container': '#002204',
+        'brand-green-light': '#4CAF50',
+        'on-brand-green-light': '#002204',
+        'secondary': '#006398',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCE5FF',
+        'on-secondary-container': '#001D31',
+        'golden-yellow': '#FACC15',
+        'on-golden-yellow': '#231B00',
+        'golden-yellow-container': '#FFF0CA',
+        'on-golden-yellow-container': '#231B00',
+        'brand-red': '#B81F15',
+        'on-brand-red': '#FFFFFF',
+        'brand-red-container': '#FFDAD5',
+        'on-brand-red-container': '#410000',
+        'background': '#EBF6FC',
+        'on-background': '#0B1C30',
+        'surface': '#EBF6FC',
+        'on-surface': '#0B1C30',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4FAFE',
+        'surface-container': '#DCEEF8',
+        'surface-container-high': '#CCE5F4',
+        'surface-variant': '#DBE6D5',
+        'on-surface-variant': '#40493D',
+        'outline': '#707A6C',
+        'outline-variant': '#BFCABA',
+        'error': '#B81F15',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930001',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <!-- Admin Login View (toggled via Sign Out / Preview Login) -->
+  <div id="admin-login-view" class="min-h-[1024px] flex items-center justify-center p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl p-gutter-xl shadow-md border border-outline-variant/50 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded-md bg-primary-container flex items-center justify-center border border-primary/20">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Ingreen Admin Portal</h1>
+        <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Sign in to manage products, categories, and imagery.</p>
+      </div>
+
+      <form id="login-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Admin Email</span>
+          <input id="login-email" type="email" required autocomplete="username" value="methmipamodi02@gmail.com" class="w-full rounded-md border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full rounded-md border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </label>
+        <button type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg shadow-sm hover:bg-on-primary-container transition-colors">
+          <span data-design-text-token="label-lg">Sign In to Dashboard</span>
+        </button>
+        <button id="forgot-password-btn" type="button" class="self-center text-label-md text-primary hover:underline">Forgot password? Send a reset link</button>
+      </form>
+      <form id="reset-password-form" hidden class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">New password</span>
+          <input id="new-password" type="password" required minlength="8" autocomplete="new-password" class="w-full rounded-md border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm text-body-md text-on-surface">
+        </label>
+        <button type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg">Save new password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="admin-dashboard-view" hidden class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full lg:w-64 shrink-0 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant/50 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-primary-container flex items-center justify-center border border-primary/20">
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-primary leading-none" data-design-text-token="title-lg">Ingreen Admin</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Catalogue Manager</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin Sections" class="flex lg:flex-col gap-gutter-xs">
+          <button type="button" data-tab="products" class="admin-tab-btn flex-1 lg:flex-initial inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md font-label text-label-lg bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </button>
+          <button type="button" data-tab="categories" class="admin-tab-btn flex-1 lg:flex-initial inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span>Categories</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant/40">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-full bg-golden-yellow text-on-golden-yellow flex items-center justify-center font-label text-label-md">IE</div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface">Catalogue Admin</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Signed out</span>
+          </div>
+        </div>
+        <button id="sign-out-btn" type="button" class="inline-flex items-center gap-gutter-xs text-label-md text-brand-red hover:underline self-start">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl">
+
+      <!-- Top Metrics Row -->
+      <section aria-label="Dashboard Summary" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-sm border border-outline-variant/40">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Total Products</span>
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">inventory_2</span>
+          </div>
+          <p id="stat-total-products" class="font-headline text-headline-lg text-primary tabular-nums mt-gutter-xs" data-design-text-token="headline-lg">15</p>
+          <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Listed in export showcase</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-sm border border-outline-variant/40">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Total Categories</span>
+            <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">category</span>
+          </div>
+          <p id="stat-total-categories" class="font-headline text-headline-lg text-primary tabular-nums mt-gutter-xs" data-design-text-token="headline-lg">4</p>
+          <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Pineapples, Fruits, Veg, Spices</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-sm border border-outline-variant/40">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Active Products</span>
+            <span class="w-3 h-3 rounded-full bg-brand-green-light" aria-hidden="true"></span>
+          </div>
+          <p id="stat-active-products" class="font-headline text-headline-lg text-primary tabular-nums mt-gutter-xs" data-design-text-token="headline-lg">14</p>
+          <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Visible on public catalogue</p>
+        </article>
+      </section>
+
+      <!-- Products Management Panel -->
+      <section id="panel-products" class="bg-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-outline-variant/40 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Product Management</h1>
+            <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Add, edit, or toggle active status for public catalogue items.</p>
+          </div>
+          <button id="add-product-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg shadow-sm hover:bg-on-primary-container transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Add New Product</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-gutter-md">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="admin-product-search" type="search" placeholder="Filter products by name..." class="w-full rounded-full border border-outline-variant bg-surface-container-low pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface">
+          </div>
+          <select id="admin-category-filter" class="rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm text-body-md text-on-surface">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto rounded-md border border-outline-variant/60">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant/60">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Product</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Category</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Images</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Status</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody" class="divide-y divide-outline-variant/40"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Categories Management Panel -->
+      <section id="panel-categories" hidden class="bg-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-outline-variant/40 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Category Management</h2>
+            <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Organize export categories and upload category cover imagery.</p>
+          </div>
+          <button id="add-category-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg shadow-sm hover:bg-on-primary-container transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Add Category</span>
+          </button>
+        </div>
+
+        <div id="admin-categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Product Modal (Add / Edit) -->
+  <div id="product-modal" hidden class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-surface-container-lowest rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-outline-variant/40 pb-gutter-sm">
+        <h3 id="product-modal-title" class="font-headline text-headline-sm text-primary">Add New Product</h3>
+        <button id="close-product-modal" type="button" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="product-form" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="pm-id">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Product Name *</span>
+          <input id="pm-name" type="text" required class="rounded-md border border-outline-variant px-gutter-md py-gutter-sm text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Assign Category *</span>
+          <select id="pm-category" required class="rounded-md border border-outline-variant px-gutter-md py-gutter-sm text-body-md"></select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Description *</span>
+          <textarea id="pm-desc" rows="3" required class="rounded-md border border-outline-variant px-gutter-md py-gutter-sm text-body-md"></textarea>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Upload Multiple Product Images</span>
+          <input id="pm-images" type="file" accept="image/*" multiple class="text-body-md text-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-primary-container file:text-on-primary-container file:font-label file:text-label-md">
+        </label>
+        <label class="inline-flex items-center gap-gutter-sm">
+          <input id="pm-active" type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+          <span class="font-label text-label-md text-on-surface">Active (visible on public catalogue)</span>
+        </label>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+          <button type="button" id="cancel-product-modal" class="px-gutter-lg py-gutter-sm rounded-full border border-outline-variant font-label text-label-lg text-on-surface">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Modal (Add / Edit) -->
+  <div id="category-modal" hidden class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant/40 pb-gutter-sm">
+        <h3 id="category-modal-title" class="font-headline text-headline-sm text-primary">Add Category</h3>
+        <button id="close-category-modal" type="button" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="category-form" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="cm-id">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Category Name *</span>
+          <input id="cm-name" type="text" required class="rounded-md border border-outline-variant px-gutter-md py-gutter-sm text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Upload Category Image</span>
+          <input id="cm-image" type="file" accept="image/*" class="text-body-md text-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-primary-container file:text-on-primary-container file:font-label file:text-label-md">
+        </label>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+          <button type="button" id="cancel-category-modal" class="px-gutter-lg py-gutter-sm rounded-full border border-outline-variant font-label text-label-lg text-on-surface">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="admin-app.js"></script>
+
+
+</body></html>

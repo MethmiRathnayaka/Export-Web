@@ -1,0 +1,4 @@
+# Keep project setup instructions in Git, but do not publish them as static files.
+supabase_setup.sql
+.gitignore
+.vercelignore

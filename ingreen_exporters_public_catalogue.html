@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreen Exporters — Sri Lankan Agricultural Export Catalogue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B6D24',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C8FFBF',
+        'on-primary-container': '#002204',
+        'brand-green-light': '#4CAF50',
+        'on-brand-green-light': '#002204',
+        'secondary': '#006398',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCE5FF',
+        'on-secondary-container': '#001D31',
+        'golden-yellow': '#FACC15',
+        'on-golden-yellow': '#231B00',
+        'golden-yellow-container': '#FFF0CA',
+        'on-golden-yellow-container': '#231B00',
+        'brand-red': '#B81F15',
+        'on-brand-red': '#FFFFFF',
+        'brand-red-container': '#FFDAD5',
+        'on-brand-red-container': '#410000',
+        'background': '#EBF6FC',
+        'on-background': '#0B1C30',
+        'surface': '#EBF6FC',
+        'on-surface': '#0B1C30',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4FAFE',
+        'surface-container': '#DCEEF8',
+        'surface-container-high': '#CCE5F4',
+        'surface-variant': '#DBE6D5',
+        'on-surface-variant': '#40493D',
+        'outline': '#707A6C',
+        'outline-variant': '#BFCABA',
+        'error': '#B81F15',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930001',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-golden-yellow selection:text-on-golden-yellow">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- A. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant/50 shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Company Logo -->
+        <a href="#home" class="flex items-center gap-gutter-sm group">
+          <img src="assets/ingreen-logo.png" alt="Ingreen Exporters" class="h-[72px] w-[116px] object-contain shrink-0">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#home" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="#products" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Products</a>
+          <a href="#about" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <!-- WhatsApp CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://wa.me/358415756080?text=Hello%20Ingreen%20Exporters%2C%20I%20would%20like%20to%20inquire%20about%20your%20Sri%20Lankan%20agricultural%20exports." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md md:px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="hidden sm:inline" data-design-text-token="label-lg">WhatsApp Us</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <nav id="mobile-menu" hidden aria-label="Mobile Navigation" class="md:hidden border-t border-outline-variant/40 bg-surface-container-lowest px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#home" class="mobile-nav-link py-gutter-xs font-label text-label-lg text-on-surface hover:text-primary">Home</a>
+        <a href="#products" class="mobile-nav-link py-gutter-xs font-label text-label-lg text-on-surface hover:text-primary">Products</a>
+        <a href="#about" class="mobile-nav-link py-gutter-xs font-label text-label-lg text-on-surface hover:text-primary">About</a>
+        <a href="#contact" class="mobile-nav-link py-gutter-xs font-label text-label-lg text-on-surface hover:text-primary">Contact</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- B. Hero Section -->
+      <section id="home" class="py-section-sm md:py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant/60 shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-red" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Direct Wholesale Exports from Sri Lanka</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance" data-design-text-token="display-lg">
+              Bringing the Freshness of Sri Lanka to the World
+            </h1>
+
+            <p class="text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Ingreen Exporters supplies international wholesalers, importers, and distributors with harvest-fresh Mauritius pineapples, tropical fruits, export-grade vegetables, and authentic Ceylon spices—packed to global phytosanitary standards.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#products" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-golden-yellow text-on-golden-yellow px-gutter-lg py-gutter-md rounded-full font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+                <span data-design-text-token="label-lg">Explore Our Products</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <a href="#quotation" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-md rounded-full font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+                <span data-design-text-token="label-lg">Request a Quotation</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-xl overflow-hidden bg-surface-container-lowest p-gutter-sm shadow-md border border-outline-variant/40">
+              <img src="assets/catalogue-hero.png" alt="Fresh Sri Lankan pineapples, papaya, and tropical mangoes at harvest" class="w-full h-72 sm:h-96 lg:h-[420px] object-cover rounded-lg">
+              <div class="mt-gutter-sm px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-golden-yellow text-on-golden-yellow font-label text-label-md" data-design-text-token="label-md">Featured Harvest</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sri Lankan Mauritius Pineapples</span>
+                </div>
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Air &amp; Sea Freight Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Product Catalogue Section (MOST IMPORTANT) -->
+      <section id="products" class="py-section-sm md:py-section-lg bg-surface-container-lowest border-y border-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <!-- Catalogue Header + Search + Category Filters -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-brand-red uppercase tracking-wider" data-design-text-token="label-md">Export Product Catalogue</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary" data-design-text-token="headline-lg">
+                  Browse Our Fresh Harvest &amp; Spices
+                </h2>
+                <p class="text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                  Select a category or search by product name, then scroll horizontally to explore export specifications and request a WhatsApp quotation.
+                </p>
+              </div>
+
+              <!-- Prominent Search Bar -->
+              <div class="w-full lg:w-96">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="sr-only">Search products by name</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-4 text-primary text-title-lg pointer-events-none" aria-hidden="true">search</span>
+                    <input id="catalogue-search" type="search" placeholder="Search pineapples, papaya, cinnamon..." class="w-full rounded-full border border-outline-variant bg-surface-container-low pl-12 pr-gutter-md py-gutter-md text-body-md text-on-surface placeholder:text-on-surface-variant/80 focus:border-primary focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20">
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Horizontal Category Filter Buttons -->
+            <div role="tablist" aria-label="Product Categories" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+              <button type="button" role="tab" aria-selected="true" data-category="all" class="category-filter-btn shrink-0 px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg bg-primary text-on-primary shadow-sm transition-colors duration-state-change">
+                All Products
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="pineapples" class="category-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg bg-golden-yellow-container text-on-golden-yellow-container border border-golden-yellow transition-colors duration-state-change hover:bg-golden-yellow">
+                <span class="w-2 h-2 rounded-full bg-brand-red" aria-hidden="true"></span>
+                Fresh Pineapples
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="fruits" class="category-filter-btn shrink-0 px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg bg-surface-container-low text-on-surface border border-outline-variant/60 transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">
+                Fresh Fruits
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="vegetables" class="category-filter-btn shrink-0 px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg bg-surface-container-low text-on-surface border border-outline-variant/60 transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">
+                Fresh Vegetables
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="spices" class="category-filter-btn shrink-0 px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg bg-surface-container-low text-on-surface border border-outline-variant/60 transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">
+                Ceylon Spices
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty Search State -->
+          <div id="catalogue-empty" hidden class="rounded-lg bg-surface-container-low border border-outline-variant/60 p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">search_off</span>
+            <p class="font-title text-title-lg text-on-surface">No matching products found</p>
+            <p class="text-body-md text-on-surface-variant">Try another keyword or reset to view all Sri Lankan export categories.</p>
+            <button id="reset-filters-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg">
+              Show All Products
+            </button>
+          </div>
+
+          <!-- Category Sections Container (Horizontally Scrollable Carousels) -->
+          <div id="catalogue-sections" class="flex flex-col gap-section-sm"></div>
+
+        </div>
+      </section>
+
+      <!-- D. About Us Section -->
+      <section id="about" class="py-section-sm md:py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="bg-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm border border-outline-variant/40 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5">
+              <img src="assets/about-farm.png" alt="Sri Lankan farmer tending a pineapple plant in a tropical field" class="w-full h-72 md:h-80 object-cover rounded-lg">
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <span class="font-label text-label-md text-brand-red uppercase tracking-wider" data-design-text-token="label-md">About Ingreen Exporters</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-md text-primary" data-design-text-token="headline-md">Bridging Sri Lanka and Europe</h2>
+              <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Founded by a Sri Lankan entrepreneur in Finland, Ingreen Exporters (Pvt) Ltd connects trusted Sri Lankan producers with buyers across Europe and the Middle East. We focus on fresh produce, careful grading, export-ready packaging, and clear communication.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+                <div class="rounded-md bg-surface-container-low p-gutter-md border border-outline-variant/40"><h3 class="font-title text-title-md text-primary mb-gutter-xs">What We Export</h3><p class="text-body-md text-on-surface-variant"><strong>Fresh fruits &amp; vegetables:</strong> Handpicked tropical produce from trusted Sri Lankan farms, prepared for export.</p><p class="text-body-md text-on-surface-variant mt-gutter-sm"><strong>Ceylon spices:</strong> Authentic cinnamon, black pepper, cardamom, cloves, and more.</p></div>
+                <div class="rounded-md bg-surface-container-low p-gutter-md border border-outline-variant/40"><h3 class="font-title text-title-md text-primary mb-gutter-xs">Our Commitment</h3><p class="text-body-md text-on-surface-variant">We make sourcing from Sri Lanka dependable through careful selection, export-grade sorting, and coordinated logistics.</p></div>
+                <div class="rounded-md bg-surface-container-low p-gutter-md border border-outline-variant/40"><h3 class="font-title text-title-md text-primary mb-gutter-xs">Our Vision</h3><p class="text-body-md text-on-surface-variant">To be a trusted bridge bringing Sri Lanka’s finest agricultural products to the world.</p></div>
+                <div class="rounded-md bg-surface-container-low p-gutter-md border border-outline-variant/40"><h3 class="font-title text-title-md text-primary mb-gutter-xs">Our Mission</h3><p class="text-body-md text-on-surface-variant">To connect Sri Lankan growers with international buyers through quality products, reliable service, and lasting partnerships.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. Quotation Request Section -->
+      <section id="quotation" class="py-section-sm md:py-section-lg bg-surface-container-lowest border-t border-outline-variant/40">
+        <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="text-center flex flex-col items-center gap-gutter-sm mb-gutter-xl">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-golden-yellow-container text-on-golden-yellow-container font-label text-label-md" data-design-text-token="label-md">Wholesale &amp; Distributor Inquiries</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+              Interested in Our Products? Let&#39;s Talk Business.
+            </h2>
+            <p class="text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Share your import requirements below. Submitting prepares your structured inquiry and opens WhatsApp Click-to-Chat directly with our export desk.
+            </p>
+          </div>
+
+          <form id="quotation-form" class="bg-surface-container-low rounded-xl p-gutter-lg md:p-gutter-xl border border-outline-variant/50 shadow-sm flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name *</span>
+                <input id="q-name" type="text" required placeholder="e.g. Tariq Al-Mansoor" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Company Name</span>
+                <input id="q-company" type="text" placeholder="e.g. Gulf Fresh Imports LLC" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+                <input id="q-email" type="email" placeholder="purchasing@company.com" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Country</span>
+                <input id="q-country" type="text" placeholder="e.g. United Arab Emirates" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Product of Interest</span>
+                <select id="q-product" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                  <option value>Select a product or category</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Required Quantity</span>
+                <input id="q-quantity" type="text" placeholder="e.g. 2,500 kg / 1 x 20ft Reefer" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Additional Message</span>
+              <textarea id="q-message" rows="3" placeholder="Preferred Incoterms (FOB/CIF), packaging specs, or target delivery schedule..." class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+            </label>
+
+            <div class="flex flex-col items-center gap-gutter-sm pt-gutter-xs">
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-full font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Send Quotation Request via WhatsApp</span>
+              </button>
+              <p class="text-label-md text-on-surface-variant" data-design-text-token="label-md">Opens WhatsApp Click-to-Chat with your inquiry pre-filled.</p>
+            </div>
+
+            <div id="quotation-feedback" hidden class="rounded-md bg-primary-container text-on-primary-container p-gutter-md text-body-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md">WhatsApp Quotation Prepared</span>
+                <p id="quotation-preview" class="text-body-md"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- F. Footer -->
+    <footer id="contact" class="bg-surface text-on-surface border-t border-outline-variant/60 py-section-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant/50">
+          <!-- Brand -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <img src="assets/ingreen-logo.png" alt="Ingreen Exporters" class="h-16 w-28 object-contain object-left">
+            <p class="text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Trusted Sri Lankan agricultural exporter specializing in fresh Mauritius pineapples, tropical fruits, vegetables, and Ceylon spices for global wholesale buyers.
+            </p>
+          </div>
+
+          <!-- Quick Navigation -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Quick Links</h3>
+            <a href="#home" class="text-body-md text-on-surface-variant hover:text-primary">Home</a>
+            <a href="#products" class="text-body-md text-on-surface-variant hover:text-primary">Products</a>
+            <a href="#about" class="text-body-md text-on-surface-variant hover:text-primary">About Us</a>
+            <a href="#quotation" class="text-body-md text-on-surface-variant hover:text-primary">Request Quotation</a>
+          </div>
+
+          <!-- Categories -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Export Categories</h3>
+            <button type="button" data-footer-cat="pineapples" class="footer-cat-link text-left text-body-md text-on-surface-variant hover:text-primary">Fresh Pineapples</button>
+            <button type="button" data-footer-cat="fruits" class="footer-cat-link text-left text-body-md text-on-surface-variant hover:text-primary">Fresh Fruits</button>
+            <button type="button" data-footer-cat="vegetables" class="footer-cat-link text-left text-body-md text-on-surface-variant hover:text-primary">Fresh Vegetables</button>
+            <button type="button" data-footer-cat="spices" class="footer-cat-link text-left text-body-md text-on-surface-variant hover:text-primary">Ceylon Spices</button>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Contact Export Desk</h3>
+            <p class="text-body-md text-on-surface-variant">No. 48, Export Processing Zone Rd, Colombo 03, Sri Lanka</p>
+            <p class="text-body-md text-on-surface-variant">exports@ingreenexporters.lk</p>
+            <p class="text-body-md text-on-surface-variant tabular-nums">+358 41 57 56080</p>
+            <a href="https://wa.me/358415756080?text=Hello%20Ingreen%20Exporters%2C%20I%20would%20like%20to%20request%20an%20export%20quotation." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline pt-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-label-md text-on-surface-variant">
+          <span>© 2026 Ingreen Exporters (Pvt) Ltd. All rights reserved.</span>
+          <span>Origin: Sri Lanka • Wholesale B2B Showcase</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="catalogue-app.js"></script>
+
+
+</body></html>

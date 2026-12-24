@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/ingreen_exporters_public_catalogue.html",
+      "permanent": false
+    }
+  ]
+}
