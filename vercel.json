@@ -5,5 +5,11 @@
       "destination": "/ingreen_exporters_public_catalogue.html",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/catalogue",
+      "destination": "/ingreen_exporters_public_catalogue.html"
+    }
   ]
 }
