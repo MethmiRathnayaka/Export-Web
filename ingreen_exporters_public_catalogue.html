@@ -186,7 +186,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="lg:col-span-6">
             <div class="relative rounded-xl overflow-hidden bg-surface-container-lowest p-gutter-sm shadow-md border border-outline-variant/40">
-              <img id="hero-carousel-image" src="assets/catalogue-hero.png" alt="Fresh Sri Lankan pineapples, papaya, and tropical mangoes at harvest" class="w-full h-72 sm:h-96 lg:h-[420px] object-cover rounded-lg transition-opacity duration-500">
+              <div class="relative h-72 sm:h-96 lg:h-[420px] overflow-hidden rounded-lg">
+                <img id="hero-carousel-image" src="assets/catalogue-hero.png" alt="Fresh Sri Lankan pineapples, papaya, and tropical mangoes at harvest" class="absolute inset-0 w-full h-full object-cover rounded-lg opacity-100 transition-opacity duration-1000 ease-in-out">
+                <img id="hero-carousel-image-next" src="assets/catalogue-spices.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover rounded-lg opacity-0 transition-opacity duration-1000 ease-in-out">
+              </div>
               <div class="mt-gutter-sm px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
                 <div class="flex items-center gap-gutter-sm">
                   <span class="px-gutter-sm py-gutter-xs rounded-full bg-golden-yellow text-on-golden-yellow font-label text-label-md" data-design-text-token="label-md">Featured Harvest</span>
@@ -425,32 +428,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <script>
   (() => {
     const image = document.getElementById('hero-carousel-image');
+    const nextImage = document.getElementById('hero-carousel-image-next');
     const title = document.querySelector('#home .font-title.text-title-md.text-on-surface');
     const note = document.getElementById('hero-carousel-note');
     const dots = [...document.querySelectorAll('.hero-carousel-dot')];
-    if (!image || !title || !note || dots.length !== 3) return;
+    if (!image || !nextImage || !title || !note || dots.length !== 3) return;
     const slides = [
       { src: 'assets/catalogue-hero.png', alt: 'Fresh Sri Lankan pineapples, papaya, and tropical mangoes at harvest', title: 'Sri Lankan Mauritius Pineapples', note: 'Air & Sea Freight Ready' },
       { src: 'assets/catalogue-spices.png', alt: 'Ceylon cinnamon, black pepper, cardamom, and cloves', title: 'Authentic Ceylon Spices', note: 'Aromatic • Carefully Sourced' },
       { src: 'assets/catalogue-vegetables.png', alt: 'Fresh export quality vegetables from Sri Lanka', title: 'Fresh Sri Lankan Vegetables', note: 'Farm Sourced • Export Ready' }
     ];
     let current = 0;
+    let activeImage = image;
+    let outgoingImage = nextImage;
+    let changing = false;
     const show = (index) => {
-      current = index;
-      image.classList.add('opacity-0');
-      window.setTimeout(() => {
-        const slide = slides[current];
-        image.src = slide.src;
-        image.alt = slide.alt;
-        title.textContent = slide.title;
-        note.textContent = slide.note;
-        image.classList.remove('opacity-0');
-        dots.forEach((dot, i) => {
-          const active = i === current;
-          dot.setAttribute('aria-current', String(active));
-          dot.className = `hero-carousel-dot w-3 h-3 rounded-full ${active ? 'bg-white ring-2 ring-primary' : 'bg-white/70 ring-2 ring-white'}`;
+      if (changing || index === current) return;
+      changing = true;
+      const slide = slides[index];
+      outgoingImage.src = slide.src;
+      outgoingImage.alt = slide.alt;
+      const beginFade = () => {
+        requestAnimationFrame(() => {
+          outgoingImage.classList.replace('opacity-0', 'opacity-100');
+          activeImage.classList.replace('opacity-100', 'opacity-0');
         });
-      }, 220);
+        window.setTimeout(() => {
+          title.textContent = slide.title;
+          note.textContent = slide.note;
+          dots.forEach((dot, i) => {
+            const selected = i === index;
+            dot.setAttribute('aria-current', String(selected));
+            dot.className = `hero-carousel-dot w-3 h-3 rounded-full ${selected ? 'bg-white ring-2 ring-primary' : 'bg-white/70 ring-2 ring-white'}`;
+          });
+          current = index;
+          [activeImage, outgoingImage] = [outgoingImage, activeImage];
+          changing = false;
+        }, 1050);
+      };
+      if (outgoingImage.complete) beginFade();
+      else outgoingImage.onload = beginFade;
     };
     dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
     window.setInterval(() => show((current + 1) % slides.length), 5000);
