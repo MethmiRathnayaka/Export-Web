@@ -1,5 +1,5 @@
 (async function () {
-  const WHATSAPP_NUMBER = '358415756080';
+  const WHATSAPP_NUMBER = '+94758097053'
   const sectionsContainer = document.getElementById('catalogue-sections');
   const emptyState = document.getElementById('catalogue-empty');
   const searchInput = document.getElementById('catalogue-search');
